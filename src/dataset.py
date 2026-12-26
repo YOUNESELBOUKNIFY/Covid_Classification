@@ -83,7 +83,7 @@ def load_data_from_directory(data_root: str, modality: str):
     # Load Healthy images (label 0)
     healthy_dir = data_path / 'Healthy'
     if healthy_dir.exists():
-        for img_file in healthy_dir.glob('*'):
+        for img_file in sorted(healthy_dir.glob('*')):
             if img_file.is_file() and img_file.suffix.lower() in ['.jpg', '.jpeg', '.png', '.bmp']:
                 image_paths.append(str(img_file))
                 labels.append(0)
@@ -93,7 +93,7 @@ def load_data_from_directory(data_root: str, modality: str):
     # Load Disease images (label 1)
     disease_dir = data_path / 'Disease'
     if disease_dir.exists():
-        for img_file in disease_dir.glob('*'):
+        for img_file in sorted(disease_dir.glob('*')):
             if img_file.is_file() and img_file.suffix.lower() in ['.jpg', '.jpeg', '.png', '.bmp']:
                 image_paths.append(str(img_file))
                 labels.append(1)
